@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TWICEverse</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Quicksand',sans-serif;background:#fff5f8;color:#333}
+h1,h2{font-family:'Fredoka',sans-serif}
+
+/* BARRA NEGRA */
+.barra-negra{background:#111;padding:12px 25px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 4px 15px rgba(0,0,0,.25)}
+.logo{display:flex;align-items:center;gap:10px;color:white;font-size:26px;font-weight:700}
+.logo img{width:42px;height:42px;object-fit:cover;border-radius:50%;border:2px solid #ff6aa9}
+.logo span{color:#ff6aa9}
+.menu ul{list-style:none}
+.menu a{color:white;text-decoration:none;background:#ff2d92;padding:9px 20px;border-radius:50px;font-weight:700;font-size:15px}
+
+/* BOTONES */
+.menu-botones{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:18px 15px;background:white;box-shadow:0 4px 12px rgba(0,0,0,.05)}
+.menu-botones a{width:160px;text-align:center;padding:12px 0;background:#ff5da2;color:white;border-radius:50px;text-decoration:none;font-weight:700;font-size:15px;transition:.2s}
+.menu-botones a:hover{background:#ff2d92;transform:translateY(-2px)}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#fff0f6 0%,#ffe4ef 45%,#e0f2ff 100%);max-width:1150px;margin:25px auto;padding:40px;border-radius:25px;display:flex;align-items:center;gap:35px;box-shadow:0 12px 30px rgba(255,105,170,.15)}
+.hero-texto{flex:1}
+.hero-texto h1{font-size:68px;line-height:.95;letter-spacing:-1px;color:#111}
+.hero-texto h1 span{background:linear-gradient(90deg,#ff2d92,#ff8a5c);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.autor{display:inline-block;background:white;color:#ff2d92;padding:8px 15px;border-radius:50px;font-weight:700;font-size:13px;margin:16px 0;box-shadow:0 4px 10px rgba(0,0,0,.06)}
+.hero-texto p{font-size:18px;line-height:1.6;color:#555;margin-bottom:20px}
+.btn-contacto{background:#ff2d92;color:white;padding:14px 30px;border-radius:50px;text-decoration:none;font-size:17px;font-weight:700;display:inline-block;box-shadow:0 8px 20px rgba(255,45,146,.35)}
+.mini{font-size:12px!important;color:#999!important;font-weight:700!important;margin-top:18px!important;letter-spacing:1px}
+.hero-imagen{flex:1.1}
+.hero-imagen img{width:100%;height:420px;object-fit:cover;object-position:top center;border-radius:20px;border:6px solid white;box-shadow:0 15px 35px rgba(0,0,0,.18);display:block}
+
+/* TARJETAS */
+.tarjeta-info{max-width:900px;margin:25px auto;padding:48px;border-radius:22px;color:white;text-align:center;position:relative;overflow:hidden;box-shadow:0 10px 25px rgba(0,0,0,.15)}
+.tarjeta-info::before{content:'';position:absolute;inset:0;background:rgba(0,0,0,.58)}
+.tarjeta-info>*{position:relative;z-index:1}
+.tarjeta-info h2{color:#ff9ecf;font-size:33px;margin-bottom:14px;text-shadow:2px 2px 6px black}
+.tarjeta-info p{font-size:19px;line-height:1.7;text-shadow:1px 1px 4px black;margin-bottom:12px}
+
+/* CONTACTO */
+#contacto{max-width:700px;margin:35px auto;background:white;padding:35px;border-radius:22px;text-align:center;box-shadow:0 10px 25px rgba(255,105,170,.12)}
+#contacto h2{font-size:31px;color:#ff2d92;margin-bottom:8px}
+#contacto p{color:#777;margin-bottom:20px}
+#contacto form{display:flex;flex-direction:column;gap:12px}
+#contacto input,#contacto textarea{padding:14px 16px;border:2px solid #ffe0ec;border-radius:14px;font-family:'Quicksand';font-size:16px;outline:none;width:100%}
+#contacto input:focus,#contacto textarea:focus{border-color:#ff6aa9}
+#contacto textarea{min-height:110px;resize:vertical}
+#contacto button{background:#ff2d92;color:white;border:none;padding:14px;border-radius:50px;font-weight:700;font-size:17px;cursor:pointer}
+#contacto button:hover{background:#e91e7f}
+
+.footer{background:#111;text-align:center;padding:28px 15px;color:white}
+.footer .nombres{color:#ffb3d1;font-size:14px;margin:8px 0}
+.footer .copy{color:#888;font-size:13px}
+
+@media(max-width:800px){
+  .barra-negra{flex-direction:column;gap:10px}
+  .hero{flex-direction:column;padding:28px 20px;text-align:center}
+  .hero-texto h1{font-size:50px}
+  .hero-imagen img{height:340px}
+  .tarjeta-info{padding:30px 20px;margin:20px 15px}
+  #contacto{margin:20px 15px;padding:25px 20px}
+}
+</style>
+</head>
+<body>
+
+<div class="barra-negra">
+  <div class="logo"><img src="https://i.pinimg.com/736x/a9/61/4d/a9614ddbc7382b4d4c9422ce9c5f2c46.jpg" alt="TWICE"> TWICE<span>verse</span></div>
+  <div class="menu"><ul><li><a href="#inicio">Inicio</a></li></ul></div>
+</div>
+
+<div class="menu-botones">
+  <a href="integrantes.html">Integrantes</a>
+  <a href="discografia.html">Discografia</a>
+  <a href="curiosidades.html">Curiosidades</a>
+  <a href="#contacto">Contacto</a>
+</div>
+
+<div id="inicio" class="hero">
+  <div class="hero-texto">
+    <h1>TWICE<br><span>verse</span></h1>
+    <p class="autor">✨ Hecho por ONCE para ONCE</p>
+    <p>"Conócelas una vez, ámalas dos veces: el archivo completo para ONCE."</p>
+     <a href="quiz.html" style="display:inline-block; background:#ff2e88; color:white; padding:12px 28px; border-radius:25px; text-decoration:none; font-weight:bold; margin:10px 0;">Quiz 🎧</a>
+    <p class="mini">9 MIEMBROS • 11 AÑOS • 1 FANDOM 💗</p>
+  </div>
+  <div class="hero-imagen">
+    <img src="https://i.pinimg.com/736x/11/0c/bd/110cbdc96cf9c08862ebc4a761cf817a.jpg" alt="TWICE">
+  </div>
+</div>
+
+<div id="nosotros">
+  <div class="tarjeta-info" style="background:url('https://www.xtrafondos.com/wallpapers/resoluciones/22/twice-talk-that-talk_2560x1440_10528.jpg') center/cover;">
+    <h2>¿Quiénes somos?</h2>
+    <p>Somos una página hecha por ONCE para ONCE. Nuestro objetivo es reunir en un solo lugar la historia, música y contenido del grupo TWICE.</p>
+  </div>
+</div>
+
+<div class="tarjeta-info" style="background:url('https://cdn.discordapp.com/discovery-splashes/138194444645040128/00af7cc9d7e1729c3883643b52c64c0f.jpg?size=2048&format=auto') center/cover; text-align:left;">
+  <h2 style="text-align:center;">¿Qué es TWICE?</h2>
+  <p>TWICE es un grupo de K-Pop de 9 chicas de la empresa JYP Entertainment. Debutaron el 20 de octubre de 2015 con la canción "Like OOH-AHH".</p>
+  <p>Su nombre significa que te enamoran dos veces: una vez por los oídos con su música y otra vez por los ojos con sus presentaciones.</p>
+  <p>Son conocidas como "Las Reinas de las Canciones Pegajosas" por éxitos como Cheer Up, TT, Fancy, Feel Special y What is Love?</p>
+  <p>Su fandom se llama ONCE, porque si los fans las aman una vez, ellas los amarán dos veces.</p>
+</div>
+
+<div id="contacto">
+  <h2>Únete a la comunidad ONCE</h2>
+  <p>¿Eres ONCE? Escríbenos 💖</p>
+  <form onsubmit="alert('¡Mensaje enviado! ¡Gracias ONCE!'); this.reset(); return false;">
+    <input type="text" placeholder="Tu nombre" required>
+    <input type="email" placeholder="Tu correo" required>
+    <textarea placeholder="Tu mensaje"></textarea>
+    <button type="submit">Enviar 💌</button>
+  </form>
+</div>
+
+<div class="footer">
+  <p style="font-weight:700;">TWICEverse - Hecho con amor por ONCE para ONCE</p>
+  <p class="nombres">Nayeon • Jeongyeon • Momo • Sana • Jihyo • Mina • Dahyun • Chaeyoung • Tzuyu</p>
+  <p class="copy">© 2026 TWICEverse</p>
+</div>
+
+</body>
+</html>

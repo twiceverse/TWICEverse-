@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Integrantes - TWICE</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+    * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Quicksand', Arial, sans-serif;
+    background: url('https://i.pinimg.com/736x/1d/69/4c/1d694c66933bfc9786ac6a50f7415b8e.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+  }
+  .btn-volver {
+    display: inline-block;
+    background: linear-gradient(90deg, #ff5a7a, #ff8fab);
+    color: white; padding: 12px 24px; border-radius: 30px;
+    text-decoration: none; font-weight: 700; margin: 20px;
+    box-shadow: 0 5px 15px rgba(255,90,122,0.4);
+    position: relative; z-index: 999;
+  }
+  .hero-integrantes {
+    text-align: center; padding: 50px 20px 40px 20px;
+    background: url('https://www.folhabv.com.br/wp-content/uploads/2025/11/twicebbwim1-903x553.jpg'); background-size: cover; background-position: center;
+    max-width: 950px; margin: 0 auto; border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2); border: 4px solid white;
+  }
+  .hero-integrantes h1 { font-family: 'Fredoka', sans-serif; font-size: 55px; color: white; text-shadow: 2px 2px 8px black; margin: 0; }
+  .hero-integrantes p { font-size: 19px; font-weight: 700; max-width: 850px; margin: 15px auto; color: white; text-shadow: 1px 1px 6px black; line-height: 1.6; }
+  .hero-integrantes h3 { color: white; text-shadow: 1px 1px 6px black; font-family: 'Fredoka', sans-serif; font-size: 24px; }
+  .btn-bias { background: #ff5a7a; color: white; border: none; padding: 10px 15px; border-radius: 20px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.3); font-family: 'Quicksand', sans-serif; }
+  .btn-bias:hover { background: #ff2d92; transform: scale(1.05); }
+  #mensaje-voto { font-weight: 700; margin-top: 10px; color: white; text-shadow: 1px 1px 6px black; }
+
+  .contenedor { max-width: 1000px; margin: 0 auto; padding: 25px 20px 40px 20px; }
+  .titulo-seccion { text-align: center; font-family: 'Fredoka', sans-serif; font-size: 42px; color: #ff2d92; text-shadow: 2px 2px 0 white; margin: 20px 0; }
+  .bio-intro { background: rgba(255,255,255,0.96); padding: 28px; border-radius: 22px; font-size: 19px; line-height: 1.7; text-align: center; max-width: 850px; margin: 0 auto 25px auto; box-shadow: 0 8px 20px rgba(0,0,0,0.12); border: 2px solid #ffe0ec; }
+  .foto-grupo { width: 75%; display: block; margin: 0 auto 30px auto; border-radius: 22px; border: 4px solid white; box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+
+  .miembro-bio {
+    padding: 30px; border-radius: 28px; margin-bottom: 28px;
+    display: flex; gap: 28px; align-items: center; text-align: left;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+    border: 3px solid rgba(255,255,255,0.8);
+  }
+  .miembro-bio img {
+    width: 230px; height: 230px; object-fit: cover;
+    border-radius: 22px; flex-shrink: 0;
+    border: 4px solid white;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  }
+  .miembro-bio h3 { font-family: 'Fredoka', sans-serif; font-size: 30px; margin: 0 0 10px 0; }
+  .miembro-bio p { line-height: 1.8; font-size: 18px; color: #222; margin: 0; }
+  .chip { display: inline-block; padding: 7px 16px; border-radius: 20px; font-size: 14px; font-weight: 700; color: white; margin-bottom: 10px; box-shadow: 0 3px 8px rgba(0,0,0,0.2); }
+  @media (max-width: 650px) {
+    .miembro-bio { flex-direction: column; text-align: center; }
+    .miembro-bio img { width: 100%; height: auto; }
+    .foto-grupo { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<a href="index.html" class="btn-volver">← Volver a Inicio</a>
+
+<div class="hero-integrantes">
+  <h1>INTEGRANTES ✨</h1>
+  <p>¡Este es el apartado de las integrantes! Aquí podrás ver la información principal sobre cada una de las integrantes, como las curiosidades, biografía y datos a saber.</p>
+  <div style="text-align:center; margin-top:20px;">
+    <h3>¿QUIÉN ES TU BIAS?</h3>
+    <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+      <button class="btn-bias" onclick="votar('Nayeon')">Nayeon 🐰 <span id="votos-Nayeon">0</span></button>
+      <button class="btn-bias" onclick="votar('Jeongyeon')">Jeongyeon 🐶 <span id="votos-Jeongyeon">0</span></button>
+      <button class="btn-bias" onclick="votar('Momo')">Momo 🍑 <span id="votos-Momo">0</span></button>
+      <button class="btn-bias" onclick="votar('Sana')">Sana 🐹 <span id="votos-Sana">0</span></button>
+      <button class="btn-bias" onclick="votar('Jihyo')">Jihyo 🦄 <span id="votos-Jihyo">0</span></button>
+      <button class="btn-bias" onclick="votar('Mina')">Mina 🐧 <span id="votos-Mina">0</span></button>
+      <button class="btn-bias" onclick="votar('Dahyun')">Dahyun 🦅 <span id="votos-Dahyun">0</span></button>
+      <button class="btn-bias" onclick="votar('Chaeyoung')">Chaeyoung 🍓 <span id="votos-Chaeyoung">0</span></button>
+      <button class="btn-bias" onclick="votar('Tzuyu')">Tzuyu 🦌 <span id="votos-Tzuyu">0</span></button>
+    </div>
+    <p id="mensaje-voto"></p>
+  </div>
+</div>
+
+<script>
+  let votos = JSON.parse(localStorage.getItem('votosBias')) || { Nayeon:0, Jeongyeon:0, Momo:0, Sana:0, Jihyo:0, Mina:0, Dahyun:0, Chaeyoung:0, Tzuyu:0 };
+  let yaVoto = localStorage.getItem('miBias');
+  function mostrarVotos(){
+    for(let n in votos){ let s=document.getElementById('votos-'+n); if(s) s.textContent=votos[n]; }
+    if(yaVoto) document.getElementById('mensaje-voto').textContent='Ya votaste por '+yaVoto+' 💖 ¡Gracias!';
+  }
+  function votar(n){
+    if(yaVoto){ alert('Ya votaste por '+yaVoto+' 💖'); return; }
+    votos[n]++; yaVoto=n;
+    localStorage.setItem('votosBias', JSON.stringify(votos));
+    localStorage.setItem('miBias', n);
+    mostrarVotos();
+  }
+  mostrarVotos();
+</script>
+
+<div class="contenedor">
+  <h2 class="titulo-seccion">Conoce a las 9 💖</h2>
+  <p class="bio-intro">TWICE es un grupo femenino surcoreano formado por JYP Entertainment en 2015 a través del programa de supervivencia SIXTEEN. El grupo está compuesto por nueve integrantes de Corea del Sur, Japón y Taiwán. El nombre significa que cautivarán al público dos veces: una por los oídos y otra por los ojos, y su club de fans oficial se llama ONCE.</p>
+  <img src="https://pbs.twimg.com/media/GePsdgxa0AABAFn.jpg" class="foto-grupo" alt="TWICE grupo">
+
+  <div class="miembro-bio" style="background: linear-gradient(180deg, #4FC3F7, #c8efff);">
+    <img src="https://i.pinimg.com/originals/54/33/be/5433becbbf9a20cf7ea90b36eb958d71.jpg?nii=t" alt="Nayeon">
+    <div><span class="chip" style="background:#0066AA;">💙 MAYOR</span><h3 style="color:#004d80;">Nayeon (Im Na-yeon)</h3><p><b>Rol:</b> Vocalista líder y bailarina.<br><b>Origen y nacimiento:</b> Seúl, Corea del Sur (22 de septiembre de 1995).<br><b>Historia:</b> Es la mayor del grupo. Audicionó en secreto sin el permiso de sus padres en 2010. Antes de SIXTEEN, iba a debutar en un grupo cancelado llamado 6MIX. Fue la primera en debutar como solista en 2022 con IM NAYEON.</p></div>
+  </div>
+
+  <div class="miembro-bio" style="background: linear-gradient(180deg, #2ECC71, #d8ffdd);">
+    <img src="https://pbs.twimg.com/media/HOleXigWQAABSQE.jpg:large" alt="Jeongyeon">
+    <div><span class="chip" style="background:#0A6B2E;">💚 VOCALISTA</span><h3 style="color:#0A6B2E;">Jeongyeon (Yoo Jeong-yeon)</h3><p><b>Rol:</b> Vocalista líder.<br><b>Origen y nacimiento:</b> Suwon, Corea del Sur (1 de noviembre de 1996).<br><b>Historia:</b> Es hermana menor de la actriz Gong Seung-yeon. También formó parte del proyecto 6MIX y es conocida por ser la "madre" protectora del grupo.</p></div>
+  </div>
+
+  <div class="miembro-bio" style="background: linear-gradient(180deg, #FF69B4, #ffd1e8);">
+    <img src="https://i.pinimg.com/736x/39/ab/2a/39ab2adf74e677725c6f68416fc3884f.jpg" alt="Momo">
+    <div><span class="chip" style="background:#A8005A;">🩷 BAILARINA</span><h3 style="color:#A8005A;">Momo (Hirai Momo)</h3><p><b>Rol:</b> Bailarina principal, subvocalista y subrapera.<br><b>Origen y nacimiento:</b> Kyōtanabe, Kioto, Japón (9 de noviembre de 1996).<br><b>Historia:</b> Fue reclutada tras subir un video bailando con su hermana a YouTube. Aunque fue eliminada en SIXTEEN, J.Y. Park la reincorporó en la final por su extraordinario nivel de baile. Forma parte de la subunidad japonesa MISAMO.</p></div>
+  </div>
+
+  <div class="miembro-bio" style="background: linear-gradient(180deg, #9B59B6, #e8cff5);">
+    <img src="https://cdn.suruga-ya.jp/database/pics_webp/game/892614499.jpg.webp" alt="Sana">
+    <div><span class="chip" style="background:#4A0066;">💜 SUBVOCALISTA</span><h3 style="color:#4A0066;">Sana (Minatozaki Sana)</h3><p><b>Rol:</b> Subvocalista.<br><b>Origen y nacimiento:</b> Tennoji-ku, Osaka, Japón (29 de diciembre de 1996).<br><b>Historia:</b> Fue descubierta por un cazatalentos mientras compraba con sus amigas en Osaka. Se volvió viral en Corea por su frase "Shy Shy Shy" en la canción «Cheer Up». Integra la subunidad MISAMO.</p></div>
+  </div>
+
+  <div class="miembro-bio" style="background: linear-gradient(180deg, #ffe57d, #fff3c4);">
+    <img src="https://preview.redd.it/ti068vq97q861.jpg?auto=webp&s=b345c3e5887d7f45eabc8f3b6d7fb60d13c06c82" alt="Jihyo">
+    <div><span class="chip" style="background:#b8860b;">💛 LÍDER</span><h3 style="color:#8a6d00;">Jihyo (Park Ji-hyo)</h3><p><b>Rol:</b> Líder y vocalista principal.<br><b>Origen y nacimiento:</b> Guri, Corea del Sur (1 de febrero de 1997).<br><b>Historia:</b> Entrenó en JYP Entertainment durante 10 años antes de debutar, siendo la integrante con más tiempo de preparación. Fue elegida líder por votación unánime de sus compañeras. Debutó como solista en 2023 con el EP ZONE.</p></div>
+  </div>
+
+  <div class="miembro-bio" style="background: linear-gradient(180deg, #4cdfce, #d0fff8);">
+    <img src="https://i.pinimg.com/736x/cb/ed/ce/cbedce8e94b0395a0e6710ea08aead30.jpg" alt="Mina">
+    <div><span class="chip" style="background:#00796b;">🩵 BAILARINA</span><h3 style="color:#00796b;">Mina (Myoui Mina)</h3><p><b>Rol:</b> Bailarina principal y subvocalista.<br><b>Origen y nacimiento:</b> San Antonio, Texas, EE. UU. (24 de marzo de 1997); creció en Kobe, Japón.<br><b>Historia:</b> Practicó ballet clásico durante 11 años antes de unirse a JYP. Es la integrante con menor tiempo de entrenamiento (apenas un año). También es miembro de MISAMO.</p></div>
+  </div>
+
+  <div class="miembro-bio" style="background: linear-gradient(180deg, #ffdc9e, #fff9e7);">
+    <img src="https://i.pinimg.com/736x/83/d3/ae/83d3ae60d5c15884de9d7b2f16264603.jpg" alt="Dahyun">
+    <div><span class="chip" style="background:#e67e22;">🧡 RAPERA</span><h3 style="color:#b26a00;">Dahyun (Kim Da-hyun)</h3><p><b>Rol:</b> Rapera líder y subvocalista.<br><b>Origen y nacimiento:</b> Seongnam, Corea del Sur (28 de mayo de 1998).<br><b>Historia:</b> Se hizo famosa antes de debutar por un video viral en una iglesia haciendo el "baile del águila". Es conocida por su personalidad extrovertida y por detectar cualquier cámara oculta al instante.</p></div>
+  </div>
+
+  <div class="miembro-bio" style="background: linear-gradient(180deg, #E74C3C, #ffc4bc);">
+    <img src="https://i.pinimg.com/originals/e6/10/b6/e610b61e7d0cd2de5536f8c8ce4f8d2e.jpg" alt="Chaeyoung">
+    <div><span class="chip" style="background:#7A0A00;">❤️ RAPERA</span><h3 style="color:#7A0A00;">Chaeyoung (Son Chae-young)</h3><p><b>Rol:</b> Rapera principal y subvocalista.<br><b>Origen y nacimiento:</b> Seúl, Corea del Sur (23 de abril de 1999).<br><b>Historia:</b> Apasionada por el arte y el dibujo, ha diseñado portadas de álbumes de edición limitada y mercancía del grupo. Escribe gran parte de sus propios raps y letras para el grupo.</p></div>
+  </div>
+
+  <div class="miembro-bio" style="background: linear-gradient(180deg, #5C6BC0, #c5cae9);">
+    <img src="https://i.pinimg.com/736x/b3/f5/97/b3f597aeef8a7ba56be775e4d3ee8314.jpg" alt="Tzuyu">
+    <div><span class="chip" style="background:#1A237E;">💙 MAKNAE</span><h3 style="color:#1A237E;">Tzuyu (Chou Tzu-yu)</h3><p><b>Rol:</b> Bailarina líder, subvocalista y maknae (la menor).<br><b>Origen y nacimiento:</b> Tainán, Taiwán (14 de junio de 1999).<br><b>Historia:</b> Fue descubierta en un taller de artes escénicas en Taiwán en 2012 y viajó a Corea sin saber el idioma. Debutó en solitario en 2024 con el miniálbum abouTZU.</p></div>
+  </div>
+
+</div>
+
+<footer style="background:#111 !important; color:white !important; text-align:center !important; padding:25px 15px !important; width:100% !important; margin:0 !important; box-sizing:border-box !important; display:block !important;">
+  <p style="font-weight:700; margin:10px auto !important; max-width:900px; line-height:1.8; color:white !important; text-align:center !important;">TWICEverse - Hecho con amor por ONCE para ONCE</p>
+  <p style="margin:10px auto !important; max-width:900px; line-height:1.8; color:#ff9ec6 !important; font-weight:700; text-align:center !important;">Nayeon • Jeongyeon • Momo • Sana • Jihyo • Mina • Dahyun • Chaeyoung • Tzuyu</p>
+  <p style="margin:10px auto !important; max-width:900px; opacity:0.8; font-size:14px; color:white !important; text-align:center !important;">© 2026 TWICEverse</p>
+</footer>
+</body>
+</html>

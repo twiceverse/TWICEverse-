@@ -1,0 +1,270 @@
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: white;
+  color: #333;
+  text-align: center;
+}
+
+header {
+  background: white;
+  color: black;
+  padding: 20px;
+}
+header h1 { margin: 0; font-size: 40px; }
+
+nav a {
+  color: black;
+  text-decoration: none;
+  margin: 0 15px;
+  font-weight: bold;
+}
+
+section {
+  background: white;
+  margin: 20px auto;
+  padding: 20px;
+  max-width: 900px;
+  border-radius: 15px;
+}
+
+img { max-width: 100%; border-radius: 15px; }
+
+/* BARRA NEGRA ÚNICA */
+.barra-negra{
+  background-color: black;
+  color: white;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo{ font-size: 24px; font-weight: bold; color: white; display: flex; align-items: center; gap: 10px; }
+.logo img{ height: 35px; width: auto; border-radius: 5px; }
+.menu ul{ list-style: none; display: flex; gap: 30px; }
+.menu ul li a{ color: white; text-decoration: none; font-weight: bold; font-size: 15px; }
+.menu ul li a:hover{ color: #F2A0B5; }
+
+/* HERO */
+.hero{ display: flex; justify-content: space-between; align-items: center; background-color: white; padding: 50px 30px; gap: 30px; }
+.hero-texto{ width: 50%; text-align: left; }
+.hero-texto h1{ font-size: 48px; margin-bottom: 15px; }
+.hero-texto p{ margin-bottom: 10px; color: #333; font-size: 18px; }
+.autor{ background-color: white; display: inline-block; padding: 8px 15px; border-radius: 20px; font-weight: bold; }
+.hero-imagen{ width: 50%; }
+.hero-imagen img{ width: 100%; border-radius: 20px; }
+.btn{ display: inline-block; background-color: #E89A5A; color: white; padding: 12px 22px; text-decoration: none; border-radius: 20px; margin-top: 10px; font-weight: bold; }
+
+.seccion{ padding: 60px 30px; text-align: center; background-color: white; margin-top: 10px; }
+.seccion h2{ font-size: 30px; margin-bottom: 15px; }
+.seccion p{ max-width: 600px; margin: 0 auto; font-size: 17px; }
+.tarjetas{ display: flex; gap: 20px; justify-content: center; margin-top: 20px; }
+.tarjeta{ background: white; padding: 20px; border-radius: 15px; width: 250px; border-top: 5px solid #E83A63; }
+form{ display: flex; flex-direction: column; gap: 10px; max-width: 400px; margin: 20px auto; }
+button{ background-color: #E83A63; color: white; padding: 10px; border: none; border-radius: 10px; cursor: pointer; }
+
+/* MENU PILLS ROSAS */
+ul{
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  list-style: none;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+}
+ul li a{
+  background: white !important;
+  color: #d63384 !important;
+  border-radius: 25px !important;
+  padding: 8px 18px !important;
+  display: inline-block !important;
+  text-decoration: none !important;
+  font-weight: bold !important;
+}
+
+/* BIOGRAFIA / DISCOGRAFIA / CURIOSIDADES */
+#biografia, #discografia, #curiosidades { text-align: left !important; }
+#biografia h2, #discografia h2, #curiosidades h2 { text-align: center; }
+#biografia p, #discografia p, #curiosidades p { text-align: left !important; }
+
+#nosotros,
+#discografia,
+#curiosidades,
+#integrantes {
+  background-color: white !important;
+}
+
+/* MIEMBROS */
+.miembro-bio{
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: center !important;
+  gap: 20px !important;
+  text-align: left !important;
+  align-items: flex-start !important;
+  margin: 0 auto 30px auto !important;
+  max-width: 950px !important;
+  width: fit-content !important;
+  padding-bottom: 25px !important;
+  border-bottom: 1px solid #eee !important;
+}
+.miembro-bio img{
+  width: 220px !important;
+  height: 270px !important;
+  object-fit: cover;
+  order: 2;
+}
+.miembro-bio div{
+  flex: 1;
+  text-align: left !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+}
+.miembro-bio h3{
+  text-align: left !important;
+  margin: 0 0 12px 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  font-size: 28px !important;
+}
+.miembro-bio p{
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.7 !important;
+}
+.miembro-bio br{
+  display: block !important;
+  content: "" !important;
+  margin-top: 8px !important;
+}
+
+/* DISCOGRAFIA */
+#discografia, #discografia .seccion{
+  text-align: center !important;
+}
+#discografia h2, #discografia h3{
+  text-align: center !important;
+  color: black !important;
+}
+#discografia h3{
+  text-align: left !important;
+  margin: 20px 0 10px 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+}
+#discografia p{
+  text-align: justify !important;
+  color: black !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  max-width: 850px !important;
+}
+#discografia p, #discografia li{
+  text-align: left !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#discografia ul{
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+.discografia{
+  text-align: center !important;
+  color: black !important;
+  width: 100%;
+}
+.discografia h2, .discografia h3, .discografia p{
+  color: black !important;
+  text-align: center !important;
+}
+.disco-bloque{
+  max-width: 850px !important;
+  margin: 0 auto 40px auto !important;
+}
+.disco-bloque p{
+  margin-bottom: 15px !important;
+  line-height: 1.6 !important;
+}
+.disco-bloque img{
+  display: block !important;
+  margin: 20px auto !important;
+  max-width: 500px !important;
+  width: 90% !important;
+  border-radius: 12px;
+}
+
+/* CANCIONES */
+.canciones{
+  text-align: center !important;
+  color: black !important;
+  width: 100%;
+}
+.canciones h2, .canciones p{
+  color: black !important;
+  text-align: center !important;
+}
+.cancion-bloque{
+  max-width: 850px !important;
+  margin: 0 auto 40px auto !important;
+}
+.cancion-bloque p{
+  margin-bottom: 15px !important;
+  line-height: 1.6 !important;
+}
+.cancion-bloque img{
+  display: block !important;
+  margin: 20px auto !important;
+  max-width: 500px !important;
+  width: 90% !important;
+  border-radius: 12px;
+}
+
+/* CURIOSIDADES */
+#curiosidades img{
+  max-width: 500px !important;
+  width: 90% !important;
+  display: block !important;
+  margin: 20px auto !important;
+  border-radius: 12px;
+}
+.img-chica{
+  max-width: 400px !important;
+  width: 90% !important;
+  display: block !important;
+  margin: 20px auto !important;
+  border-radius: 12px;
+}
+
+/* FOOTER - ÚNICO, NEGRO, EL QUE SÍ VA */
+footer, .footer{
+  background: #111 !important;
+  color: white !important;
+  text-align: center !important;
+  padding: 25px 15px !important;
+  width: 100% !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+footer p, .footer p{
+  margin: 10px auto !important;
+  max-width: 900px !important;
+  line-height: 1.8 !important;
+  color: white !important;
+  text-align: center !important;
+}
+footer .footer-nombres, .footer .footer-nombres{
+  color: #ff9ec6 !important;
+  background: transparent !important;
+  font-weight: 700 !important;
+}

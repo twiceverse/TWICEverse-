@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz TWICE 💗</title>
+<style>
+body{font-family:Arial; background:#ffeef5; text-align:center; margin:0; padding:20px}
+h1{color:#ff2e88}
+.caja{background:white; max-width:600px; margin:auto; padding:20px; border-radius:20px; box-shadow:0 5px 15px #ffb3d1}
+button.op{width:100%; padding:12px; margin:8px 0; border:none; border-radius:15px; background:#ff2e88; color:white; font-size:16px; font-weight:bold; cursor:pointer}
+button.op:disabled{opacity:0.6; cursor:default}
+button.play{background:#000; color:white; padding:15px 25px; border:none; border-radius:50px; font-size:18px; font-weight:bold; cursor:pointer}
+audio{width:100%; margin-top:15px}
+a.volver{display:inline-block; margin:20px auto 0 auto; padding:15px 35px; background:linear-gradient(90deg,#ff4d6d,#ffb3c6); color:white; font-size:20px; font-weight:bold; text-decoration:none; border-radius:50px; box-shadow:0 5px 15px #ffb3d1}
+</style>
+</head>
+<body>
+<h1>🎧 ¿Qué canción de TWICE es?</h1>
+<div class="caja">
+<p>🔊 Dale play y adivina solo por el audio</p>
+<button class="play" id="btnPlay" onclick="playAudio()">▶️ Reproducir audio</button>
+<div id="player"></div>
+<div id="opciones" style="margin-top:15px"></div>
+<p id="resultado"></p>
+<p id="puntos" style="display:none"></p>
+</div>
+<a class="volver" href="index.html">← Volver a Inicio</a>
+
+<script>
+const canciones=["This Is For","Cry For Me","Cheer Up","Fancy","Likey","TT","What Is Love?","Icon","Gone","Brave","Strategy","I Got You","More & More","Signal","Knock Knock","Perfect World","Heart Shaker","Feel Special","Look At Me","I Can't Stop Me","Handle It","Got The Thrills","Alcohol-Free","Mars","The Feels","Ho!","Dance The Night Away","Go Hard","Get Loud","Like OOH-AHH","Let Love Go","Cruel","Girls Like Us","Breakthrough"];
+let actual=0, puntos=0;
+let orden=[...canciones].sort(()=>Math.random()-0.5);
+let catalogoTWICE=[];
+let opcionesActual=[];
+let respondido=false;
+
+function limpiar(t){ return t.toLowerCase().replace(/[^a-z0-9]/g,''); }
+function esTWICE(r){ return r.artistName && r.artistName.toUpperCase().includes('TWICE'); }
+
+// Quita lo de entre paréntesis ANTES de comparar.
+// LET LOVE GO (JEONGYEON...) = LET LOVE GO ✔️
+// Hot NO es Ho! ✔️
+function esExacta(r,c){
+  let base = r.trackName.split('(')[0].trim();
+  return limpiar(base) === limpiar(c);
+}
+
+window.cargarCatalogo=function(data){
+  catalogoTWICE = data.results.filter(r => esTWICE(r) && r.previewUrl);
+};
+
+(function(){
+  let s=document.createElement('script');
+  s.src=`https://itunes.apple.com/search?term=${encodeURIComponent('TWICE')}&entity=song&attribute=artistTerm&limit=200&callback=cargarCatalogo`;
+  document.body.appendChild(s);
+})();
+
+function ponerAudio(cancion){
+  document.getElementById('player').innerHTML=`<audio controls autoplay src="${cancion.previewUrl}"></audio><p style="font-size:13px; color:#999">🎧 Solo TWICE • Solo audio • 30 segundos</p>`;
+  document.getElementById('btnPlay').innerHTML='🔊 Sonando... Dale otra vez para reiniciar';
+}
+
+const busquedas={
+  "This Is For":"TWICE This Is For",
+  "Cry For Me":"TWICE Cry For Me",
+  "Cheer Up":"TWICE Cheer Up",
+  "Fancy":"TWICE Fancy You",
+  "Likey":"TWICE Likey Twicetagram",
+  "TT":"TWICE TT Twicecoaster",
+  "What Is Love?":"TWICE What Is Love",
+  "Icon":"TWICE Icon Formula of Love",
+  "Gone":"TWICE Gone Eyes Wide Open",
+  "Brave":"TWICE Brave Formula of Love",
+  "Strategy":"TWICE Strategy",
+  "I Got You":"TWICE I Got You With YOU-th",
+  "More & More":"TWICE More and More",
+  "Signal":"TWICE Signal",
+  "Knock Knock":"TWICE Knock Knock Twicecoaster",
+  "Perfect World":"TWICE Perfect World",
+  "Heart Shaker":"TWICE Heart Shaker Merry Happy",
+  "Feel Special":"TWICE Feel Special",
+  "Look At Me":"TWICE Look At Me Twicetagram",
+  "I Can't Stop Me":"TWICE I Can't Stop Me Eyes Wide Open",
+  "Handle It":"TWICE Handle It Eyes Wide Open",
+  "Got The Thrills":"TWICE Got The Thrills Eyes Wide Open",
+  "Alcohol-Free":"TWICE Alcohol-Free Taste of Love",
+  "Mars":"TWICE Mars This Is For",
+  "The Feels":"TWICE The Feels",
+  "Ho!":"TWICE Ho Twicecoaster",
+  "Dance The Night Away":"TWICE Dance The Night Away Summer Nights",
+  "Go Hard":"TWICE Go Hard Ready To Be",
+  "Get Loud":"TWICE Get Loud Formula of Love",
+  "Like OOH-AHH":"TWICE Like OOH-AHH The Story Begins",
+  "Let Love Go":"TWICE Let Love Go",
+  "Cruel":"TWICE Cruel Eyes Wide Open",
+  "Girls Like Us":"TWICE Girls Like Us",
+  "Breakthrough":"TWICE Breakthrough"
+};
+
+function buscarIndividual(c, intento=0){
+  let paises=['US','JP','KR','MX'];
+  let formas=[
+    busquedas[c] || ('TWICE '+c),
+    'TWICE '+c,
+    c,
+    'TWICE '+c+' Ready To Be',
+    'TWICE '+c+' This Is For',
+    'TWICE '+c+' Eyes Wide Open',
+    'Let Love Go TWICE',
+    'TWICE Ready To Be Let Love Go',
+    'TWICE THIS IS FOR Let Love Go',
+    'TWICE THIS IS FOR Mars'
+  ];
+  formas=[...new Set(formas)];
+  let total=paises.length * formas.length;
+  if(intento>=total){
+    document.getElementById('player').innerHTML='No se encontró, dale otra vez a Reproducir';
+    document.getElementById('btnPlay').innerHTML='▶️ Reproducir audio';
+    return;
+  }
+  let pais=paises[intento % paises.length];
+  let termino=formas[Math.floor(intento / paises.length)];
+  document.getElementById('btnPlay').innerHTML='⏳ Buscando en TWICE...';
+  window.recibirIndividual=function(data){
+    let cancion = data.results.find(r=> esTWICE(r) && esExacta(r,c));
+    if(cancion){
+      catalogoTWICE.push(cancion);
+      ponerAudio(cancion);
+    } else {
+      buscarIndividual(c, intento+1);
+    }
+  };
+  let viejo=document.getElementById('scriptInd');
+  if(viejo) viejo.remove();
+  let s=document.createElement('script');
+  s.id='scriptInd';
+  s.src=`https://itunes.apple.com/search?term=${encodeURIComponent(termino)}&country=${pais}&entity=song&limit=20&callback=recibirIndividual`;
+  document.body.appendChild(s);
+}
+
+function playAudio(){
+  let c=orden[actual];
+  document.getElementById('btnPlay').innerHTML='⏳ Buscando audio...';
+  document.getElementById('player').innerHTML='';
+  if(catalogoTWICE.length===0){
+    document.getElementById('player').innerHTML='Cargando canciones de TWICE... dale otra vez';
+    document.getElementById('btnPlay').innerHTML='▶️ Reproducir audio';
+    return;
+  }
+  let cancion = catalogoTWICE.find(r=> esExacta(r,c));
+  if(cancion){
+    ponerAudio(cancion);
+  } else {
+    buscarIndividual(c, 0);
+  }
+}
+
+function mostrar(){
+  respondido=false;
+  document.getElementById('player').innerHTML='';
+  document.getElementById('btnPlay').innerHTML='▶️ Reproducir audio';
+  let c=orden[actual];
+  let opciones=[c];
+  while(opciones.length<4){
+    let r=canciones[Math.floor(Math.random()*canciones.length)];
+    if(!opciones.includes(r)) opciones.push(r);
+  }
+  opciones.sort(()=>Math.random()-0.5);
+  opcionesActual=opciones;
+  document.getElementById('opciones').innerHTML=opciones.map((o,i)=>`<button class="op" onclick="revisar(${i})">${o}</button>`).join('');
+  document.getElementById('resultado').innerHTML='';
+  document.getElementById('puntos').innerHTML=`Puntos: ${puntos} / ${orden.length}`;
+}
+function revisar(indice){
+  // ARREGLO DOBLE TOQUE: si ya respondiste, no vuelve a calificar
+  if(respondido) return;
+  respondido=true;
+  document.querySelectorAll('.op').forEach(b => b.disabled=true);
+  let resp=opcionesActual[indice];
+  let c=orden[actual];
+  if(resp===c){puntos++; document.getElementById('resultado').innerHTML='✅ ¡Correcto! 💗';}
+  else{document.getElementById('resultado').innerHTML=`❌ Era: ${c}`;}
+  actual++;
+  setTimeout(()=>{ if(actual<orden.length) mostrar(); else{ document.getElementById('player').innerHTML=''; document.getElementById('opciones').innerHTML=`<h2>¡Terminaste! 🎉</h2><p>Tu puntaje: ${puntos} / ${orden.length}</p><button class="op" onclick="location.reload()">🔁 Jugar otra vez</button>`; } },1200);
+}
+mostrar();
+</script>
+
+<div style="height:40px !important;"></div>
+
+<footer style="background:#111 !important; color:white !important; text-align:center !important; padding:35px 15px 25px 15px !important; width:100% !important; margin:50px 0 0 0 !important; box-sizing:border-box !important; display:block !important; clear:both !important;">
+  <p style="font-weight:700; margin:10px auto !important; max-width:900px; line-height:1.8; color:white !important; text-align:center !important;">TWICEverse - Hecho con amor por ONCE para ONCE</p>
+  <p style="margin:10px auto !important; max-width:900px; line-height:1.8; color:#ff9ec6 !important; font-weight:700; text-align:center !important;">Nayeon • Jeongyeon • Momo • Sana • Jihyo • Mina • Dahyun • Chaeyoung • Tzuyu</p>
+  <p style="margin:10px auto !important; max-width:900px; opacity:0.8; font-size:14px; color:white !important; text-align:center !important;">© 2026 TWICEverse</p>
+</footer>
+</body>
+</html>
